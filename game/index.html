@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Match Game</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- Header Section -->
+        <header class="game-header glass-panel">
+            <h1 class="logo glow-text">Memory Match</h1>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span class="stat-label">Time</span>
+                    <span id="timer" class="stat-value">00:00</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Moves</span>
+                    <span id="moves" class="stat-value">0</span>
+                </div>
+            </div>
+            <div class="actions-row">
+                <button class="btn btn-primary" id="restart-btn">Restart Game</button>
+                <button class="btn btn-secondary" id="leaderboard-btn">Leaderboard</button>
+            </div>
+        </header>
+
+        <!-- Game Main Content -->
+        <main class="game-main">
+            <!-- The Card Grid -->
+            <div class="grid-container" id="game-grid">
+                <!-- Cards will be injected via JS -->
+            </div>
+        </main>
+
+        <!-- Modals -->
+
+        <!-- Game Over Modal -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content glass-panel text-center">
+                <h2 class="title glow-text">Congratulations!</h2>
+                <p class="subtitle">You matched all the cards!</p>
+                
+                <div class="results-box mt-4">
+                    <p>Total Time: <strong id="final-time"></strong></p>
+                    <p>Total Moves: <strong id="final-moves"></strong></p>
+                    <p>Final Score: <strong id="final-score" class="score-highlight"></strong></p>
+                </div>
+                
+                <div class="mt-4 form-group">
+                    <label for="player-name">Save your score:</label>
+                    <input type="text" id="player-name" placeholder="Enter your name" maxlength="20">
+                    <button class="btn btn-primary mt-2" id="save-score-btn">Save to Leaderboard</button>
+                </div>
+                <button class="btn btn-secondary mt-4" id="play-again-btn">Play Again</button>
+            </div>
+        </div>
+
+        <!-- Leaderboard Modal -->
+        <div id="leaderboard-modal" class="modal hidden">
+            <div class="modal-content glass-panel text-center">
+                <h2>Top Players 🏆</h2>
+                <div class="table-container mt-4">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Name</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+                <button class="btn btn-primary mt-4" id="close-leaderboard-btn">Close</button>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden"></div>
+        
+    </div>
+
+    <!-- Celebration Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
